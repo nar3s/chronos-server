@@ -1,0 +1,38 @@
+{
+  "name": "chronos-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chronos sync backend — Express + Drizzle + Postgres",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "migrate": "dotenv -e .env -- tsx node_modules/node-pg-migrate/bin/node-pg-migrate.js up -d DATABASE_URL -m src/db/migrations -j ts",
+    "migrate:prod": "tsx node_modules/node-pg-migrate/bin/node-pg-migrate.js up -d DATABASE_URL -m src/db/migrations -j ts",
+    "migrate:down": "dotenv -e .env -- tsx node_modules/node-pg-migrate/bin/node-pg-migrate.js down -d DATABASE_URL -m src/db/migrations -j ts",
+    "migrate:create": "dotenv -e .env -- tsx node_modules/node-pg-migrate/bin/node-pg-migrate.js create -m src/db/migrations -j ts --",
+    "gen-token": "tsx scripts/gen-token.ts",
+    "seed-dev": "tsx scripts/seed-dev.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.36.0",
+    "express": "^4.21.0",
+    "pg": "^8.13.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^20.16.0",
+    "@types/pg": "^8.11.0",
+    "dotenv-cli": "^11.0.0",
+    "drizzle-kit": "^0.28.0",
+    "node-pg-migrate": "^7.6.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
